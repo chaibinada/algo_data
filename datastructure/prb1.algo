@@ -1,0 +1,35 @@
+ALGORITHM distinct
+VAR
+   nb: ARRAY_OF INTEGER[50];
+   nbr : ARRAY_OF INTEGER[50];
+   i,j,exist,somme:INTEGER;
+BEGIN
+    write('remplir le tableau');
+    read(nb);
+    write('remplir le deuxieme tableau');
+    read(nbr);
+    exist:=0;
+    somme:=0;
+    FOR i FROM 0 TO length(nb) STEP  DO
+        FOR j FROM 0 TO length(nbr) STEP  DO
+            IF (nb[i]==nbr[j]) THEN
+                exist:=exist+1;
+            END_IF
+        END_FOR
+            IF (exist==0) THEN
+            somme:=somme+nb[i];
+            END_IF
+    END_FOR
+    exist:=0;
+    FOR j FROM 0 TO length(nbr) STEP  DO
+        FOR i FROM 0 TO length(nb) STEP  DO
+            IF (nbr[j]==nb[i]) THEN
+                exist:=exist+1;
+            END_IF
+        END_FOR
+        IF (exist==0) THEN
+            somme:=somme+nbr[j];
+            END_IF
+    END_FOR
+    write('la somme est:',somme);
+END

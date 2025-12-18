@@ -1,0 +1,35 @@
+FUNCTION dot_product(v1,v2 : ARRAY_OF FLOAT[50];) : FLOAT
+VAR
+    i:INTEGER;
+    ps:FLOAT;
+BEGIN
+    ps:=0;
+    FOR i FROM 0 TO n STEP  DO
+        ps:=ps+v1[i]*v2[i];
+    END_FOR
+    RETURN ps ;
+END
+
+    ALGORITHM vecteur
+VAR
+    v1,v2 : ARRAY_OF FLOAT[50];
+    n,nbv:INTEGER;
+    ps:FLOAT;
+BEGIN
+    write('donner la taille des vecteurs');
+    read(n);
+    write('donner le nombre de couple de vecteurs');
+    read(nbv);
+    FOR i FROM 0 TO nbv STEP DO
+        write('remolir le vecteur 1');
+        read(v1);
+        write('remplir le vecteur 2');
+        read(v2);
+        ps:=dot_product(v1,v2);
+            IF (ps==0) THEN
+            write('les vecteurs sont orthogonaux');
+            ELSE
+            write('les vecteurs ne sont pas orthogonaux');
+            END_IF
+    END_FOR
+END
